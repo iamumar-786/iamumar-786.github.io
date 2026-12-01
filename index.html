@@ -1,0 +1,322 @@
+<title>Umar Qamar — Engineer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark hero band → portfolio of three projects (text column + swipeable screen carousel) → disciplines → contact */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#111b27; --muted:#5b6978; --line:#dde3ea;
+  --hero:#0f1823; --hero-ink:#eef3f8; --hero-muted:#9fb0c2; --hero-line:#243344;
+  --accent:#e8930c; --accent-ink:#8a5300; --accent-soft:#fdf1dc; --blue:#1f5fa8; --blue-soft:#e6eef8; --good:#1d8a4e;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c121a; --surface:#141d28; --ink:#e7edf4; --muted:#93a2b3; --line:#243140;
+  --hero:#070c12; --hero-ink:#eef3f8; --hero-muted:#93a6ba; --hero-line:#1c2836;
+  --accent:#f2a93b; --accent-ink:#f7c57a; --accent-soft:#2b2214; --blue:#7fb0eb; --blue-soft:#18273a; --good:#4cc283; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c121a; --surface:#141d28; --ink:#e7edf4; --muted:#93a2b3; --line:#243140;
+  --hero:#070c12; --hero-ink:#eef3f8; --hero-muted:#93a6ba; --hero-line:#1c2836;
+  --accent:#f2a93b; --accent-ink:#f7c57a; --accent-soft:#2b2214; --blue:#7fb0eb; --blue-soft:#18273a; --good:#4cc283; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.12;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* hero band */
+.hero{background:var(--hero);color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-block:20px;gap:16px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--hero-ink);text-decoration:none}
+.brand span{color:var(--accent)}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav nav a{color:var(--hero-muted);text-decoration:none;font-size:.95rem}
+.nav nav a:hover{color:var(--hero-ink)}
+.hero-main{padding-block:56px 64px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
+.hero-main > *{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.025em;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--hero-muted);max-width:58ch;margin:22px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:#1a1205}
+.btn.ghost{border-color:var(--hero-line);color:var(--hero-ink)}
+.stats{display:grid;gap:0;border:1px solid var(--hero-line);border-radius:16px;overflow:hidden}
+.stats div{padding:18px 20px;border-bottom:1px solid var(--hero-line)}
+.stats div:last-child{border-bottom:0}
+.stats b{font-family:var(--display);font-size:1.7rem;display:block;line-height:1.1}
+.stats span{color:var(--hero-muted);font-size:.9rem}
+
+/* sections */
+section{padding-block:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.015em;margin-top:8px}
+.sec-head p{color:var(--muted);margin:0;max-width:48ch}
+
+/* project */
+.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-block:40px;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+.project.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.project.flip .ptext{order:2}
+.ptext h3{font-size:clamp(1.5rem,3vw,2rem);margin:10px 0 12px}
+.ptext p{color:var(--muted);margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tag{font-family:var(--mono);font-size:11.5px;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.points li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.96rem}
+.points li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);margin-top:9px}
+.aiuse{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;font-size:.9rem;color:var(--ink)}
+.aiuse b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--blue);margin-bottom:3px}
+.plink{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none}
+
+/* carousel */
+.carousel{position:relative;min-width:0}
+.track{display:flex;align-items:stretch;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{--fh:clamp(300px,80vw,390px);display:flex;flex-direction:column;flex:0 0 auto;scroll-snap-align:start;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 10px 30px rgba(17,27,39,.08)}
+.slide.phone{width:calc(var(--fh) * .488 + 26px)}
+.slide.wide{width:min(560px,84vw)}
+.slide.mock{width:min(340px,80vw)}
+.frame{height:var(--fh);display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.frame img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.slide.wide .frame img{width:100%}
+.slide figcaption{font-size:.86rem;color:var(--muted);padding:10px 4px 2px;text-wrap:balance;min-height:4.3em}
+.cnav{display:flex;align-items:center;gap:10px;margin-top:6px}
+.cbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.cbtn:hover{border-color:var(--ink)}
+.cbtn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;margin-left:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:width .2s,background .2s}
+.dots i.on{width:20px;border-radius:4px;background:var(--accent)}
+.note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:auto}
+
+/* mock screens (business app, demo data) */
+.mk{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;height:var(--fh);overflow:hidden}
+.mk .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mk .mh b{font-family:var(--display);font-size:1rem}
+.mk .demo{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;transform:rotate(-1.5deg);font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.doc b{color:var(--ink)}
+.fields{display:grid;gap:5px}
+.fields div{display:flex;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.fields span{color:var(--muted);font-size:12px}
+.fields b{font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px;text-align:right}
+.ok{color:var(--good);font-family:var(--mono);font-size:11.5px;margin-top:10px}
+.bars{display:grid;gap:10px}
+.bars .row{display:grid;grid-template-columns:72px 1fr 52px;gap:8px;align-items:center;font-size:12.5px}
+.bars .trk{height:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.bars .fill{height:100%;background:var(--blue)}
+.bars .fill.neg{background:var(--accent)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:12px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:12.5px;max-width:90%}
+.msg.me{margin-left:auto;background:var(--blue-soft)}
+.msg small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:12.5px}
+.checks li::before{content:"✓";color:var(--good);font-weight:700}
+
+/* AI */
+.aigrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.aigrid div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.aigrid h3{font-size:1.15rem;margin:8px 0}
+.aigrid p{margin:0;color:var(--muted);font-size:.93rem}
+@media (max-width:1000px){.aigrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.aigrid{grid-template-columns:1fr}}
+
+/* disciplines */
+.disc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.disc div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.disc h3{font-size:1.2rem;margin:8px 0 8px}
+.disc p{margin:0;color:var(--muted);font-size:.95rem}
+
+.contact{background:var(--hero);color:var(--hero-ink);border-radius:24px;padding:44px max(24px,4vw);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.contact p{color:var(--hero-muted);margin:8px 0 0}
+.mailbtn{display:inline-flex;align-items:center;gap:10px}
+.mailbtn svg{transition:transform .2s ease}
+.mailbtn:hover svg{transform:translate(2px,-2px)}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:880px){
+  .hero-main,.project,.project.flip{grid-template-columns:1fr}
+  .project.flip .ptext{order:0}
+  .disc{grid-template-columns:1fr}
+  .nav nav{display:none}
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top">Umar Qamar<span>.</span></a>
+      <nav aria-label="Sections"><a href="#work">Portfolio</a><a href="#ai">AI</a><a href="#skills">Expertise</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="hero-main" id="top">
+      <div>
+        <div class="eyebrow">Umar Qamar · Engineer · NJ · PA · NY</div>
+        <h1>I build <em>secure</em>, visual and interactive software.</h1>
+        <p class="lede">15+ years in technology and finance, including Fortune 500 companies, across data analytics, information protection and software engineering. I design and build complete systems: interfaces people enjoy using, data that answers real questions, and security built in from day one.</p>
+        <div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+      </div>
+      <div class="stats">
+        <div><b>15+ years</b><span>in technology and finance</span></div>
+        <div><b>Fortune 500</b><span>enterprise tech and banking experience</span></div>
+        <div><b>End to end</b><span>design, build, secure and run</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="work">
+    <div class="sec-head">
+      <div><div class="label">Portfolio</div><h2>Selected work</h2></div>
+      <p>Three systems I designed and built myself and still run. Swipe through the screens.</p>
+    </div>
+
+    <article class="project">
+      <div class="ptext">
+        <div class="label">Rising Star Logistics · Operations platform</div>
+        <h3>The software a trucking company runs on</h3>
+        <div class="tags"><span class="tag">AI document extraction</span><span class="tag">Automation</span><span class="tag">Reporting</span><span class="tag">Security</span></div>
+        <p>A small carrier was buried in paperwork. I built the full dispatch and invoicing platform the business now operates on every day.</p>
+        <ul class="points">
+          <li>Drivers photograph documents; OCR plus an LLM extracts every load detail and builds the invoice.</li>
+          <li>Profit by trip, broker and lane, plus seasonality reports.</li>
+          <li>Driver app with chat, phone alerts and a receipt scanner.</li>
+          <li>Google sign-in, login alerts, encrypted backups and a daily AI security scan.</li>
+        </ul>
+        <p class="aiuse"><b>AI used</b>Built with Claude Code CLI and OpenAI Codex CLI. Inside the app, Claude reads rate confirmations and bills of lading, with GPT and Gemini as switchable backups and free local OCR first to keep costs low. A Claude-powered assistant answers questions about loads and revenue.</p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0" aria-label="Operations platform screens">
+          <figure class="slide wide"><div class="frame"><img src="img/rsl-dash.webp" alt="Dispatch dashboard: revenue and loads this month, outstanding invoices, and recent trips with status" loading="lazy"></div><figcaption>Dispatch dashboard: money in, money owed, every trip</figcaption></figure>
+          <figure class="slide wide"><div class="frame"><img src="img/rsl-reports.webp" alt="Reports page with filters, revenue totals and a revenue-by-year bar chart" loading="lazy"></div><figcaption>Reports: filter by driver, broker, truck or year</figcaption></figure>
+          <figure class="slide wide"><div class="frame"><img src="img/rsl-season.webp" alt="Seasonality analytics: strongest and weakest months, monthly revenue lines by year, and a year-by-month heatmap" loading="lazy"></div><figcaption>Seasonality: which months carry the year</figcaption></figure>
+          <figure class="slide phone"><div class="frame"><img src="img/rsl-dash-mobile.webp" alt="The dispatch dashboard on a phone" loading="lazy"></div><figcaption>Works on the phone too</figcaption></figure>
+          <figure class="slide mock"><div class="mk"><div class="mh"><b>Document in</b><span class="demo">demo data</span></div>
+            <div class="doc"><b>RATE CONFIRMATION</b><br>Load # 48213 · Demo Freight Co.<br>Pick: Camden NJ 11/03 · Drop: Columbus OH 11/04<br>Rate: $2,450.00 all-in</div>
+            <div class="fields"><div><span>Broker</span><b>Demo Freight Co.</b></div><div><span>Pickup</span><b>Camden, NJ · Nov 3</b></div><div><span>Delivery</span><b>Columbus, OH · Nov 4</b></div><div><span>Rate</span><b>$2,450.00</b></div></div>
+            <div class="ok">✓ BOL matched · invoice ready</div></div>
+            <figcaption>AI turns a phone photo into a finished invoice</figcaption></figure>
+          <figure class="slide mock"><div class="mk"><div class="mh"><b>Driver chat</b><span class="demo">demo data</span></div>
+            <div class="msg"><small>Driver · 6:42 AM</small>Delivered in Columbus. BOL uploaded.</div>
+            <div class="msg me"><small>Dispatch · 6:44 AM</small>Matched to load 48213. Invoice is out.</div>
+            <div class="msg"><small>Alert · 6:44 AM</small>New receipt: Fuel · $312.40 · saved</div></div>
+            <figcaption>Drivers upload and chat from the road</figcaption></figure>
+          <figure class="slide mock"><div class="mk"><div class="mh"><b>Security</b><span class="demo">overview</span></div>
+            <ul class="checks"><li>Google sign-in with unusual-login alerts</li><li>Admin tools off the public internet</li><li>Secrets encrypted at rest</li><li>Nightly encrypted offsite backups, restore tested</li><li>Daily AI vulnerability scan</li><li>Email spoofing blocked</li></ul></div>
+            <figcaption>Security built in, not bolted on</figcaption></figure>
+        </div>
+        <div class="cnav"><button class="cbtn" data-prev aria-label="Previous screen">‹</button><button class="cbtn" data-next aria-label="Next screen">›</button><div class="dots" aria-hidden="true"></div><span class="note">Real screens · demo data</span></div>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div class="ptext">
+        <div class="label">Rising Star Logistics · Website</div>
+        <h3>rslogs.com, the company's public face</h3>
+        <div class="tags"><span class="tag">Web design</span><span class="tag">Next.js</span><span class="tag">SEO</span><span class="tag">Privacy</span></div>
+        <p>A fast, modern marketing site that wins quotes and builds trust with shippers.</p>
+        <ul class="points">
+          <li>Designed and built from scratch, with custom animations.</li>
+          <li>Quote and contact forms that feed straight into dispatch.</li>
+          <li>Privacy-first analytics with no third-party trackers.</li>
+          <li>Hardened hosting, TLS and email anti-spoofing.</li>
+        </ul>
+        <p class="aiuse"><b>AI used</b>Designed and built with Claude Code CLI and OpenAI Codex CLI, with AI-assisted security reviews of every change.</p>
+        <a class="plink" href="https://www.rslogs.com">Visit rslogs.com ›</a>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0" aria-label="rslogs.com screens">
+          <figure class="slide wide"><div class="frame"><img src="img/site-desktop.webp" alt="rslogs.com home page on desktop: headline 'Reliable freight. Clear answers.' over a branded truck" loading="lazy"></div><figcaption>Desktop home page</figcaption></figure>
+          <figure class="slide phone"><div class="frame"><img src="img/site-mobile.webp" alt="rslogs.com home page on a phone" loading="lazy"></div><figcaption>Designed for phones too</figcaption></figure>
+        </div>
+        <div class="cnav"><button class="cbtn" data-prev aria-label="Previous screen">‹</button><button class="cbtn" data-next aria-label="Next screen">›</button><div class="dots" aria-hidden="true"></div></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="ptext">
+        <div class="label">Personal project · Family Portal</div>
+        <h3>One app for the whole smart home</h3>
+        <div class="tags"><span class="tag">Home automation</span><span class="tag">IoT</span><span class="tag">Raspberry Pi</span><span class="tag">PWA</span></div>
+        <p>I built a private portal that ties every device in my home together, on every family phone.</p>
+        <ul class="points">
+          <li>Door locks, garage, doorbell cameras, thermostats and smoke alarms in one view.</li>
+          <li>Lights from three different brands and TV remotes, room by room.</li>
+          <li>A kids' bank: chores earn allowance after a parent approves.</li>
+          <li>Private network only, with encrypted nightly backups.</li>
+        </ul>
+        <p class="aiuse"><b>AI used</b>Built with Claude Code CLI and OpenAI Codex CLI, from the device integrations on the Raspberry Pi to the phone app.</p>
+      </div>
+      <div class="carousel" data-carousel>
+        <div class="track" tabindex="0" aria-label="Family Portal screens">
+          <figure class="slide phone"><div class="frame"><img src="img/portal-home.webp" alt="Home view: front door locked, garage closed, doorbell, thermostat at 70 degrees, smoke and CO all clear" loading="lazy"></div><figcaption>Every door, camera and alarm at a glance</figcaption></figure>
+          <figure class="slide phone"><div class="frame"><img src="img/portal-tv.webp" alt="TV remote pop-up with power, direction pad, playback, volume, channels, typing and app shortcuts" loading="lazy"></div><figcaption>A full TV remote in the phone</figcaption></figure>
+          <figure class="slide phone"><div class="frame"><img src="img/portal-devices.webp" alt="TVs and light rooms with on and off switches" loading="lazy"></div><figcaption>TVs and lights, room by room</figcaption></figure>
+          <figure class="slide phone"><div class="frame"><img src="img/portal-lock.webp" alt="Front door lock pop-up: locked, door closed, battery 36%, last change by auto-lock" loading="lazy"></div><figcaption>Lock status, battery and history per door</figcaption></figure>
+          <figure class="slide phone"><div class="frame"><img src="img/portal-chores.webp" alt="Chore review with allowance owed and approved chores" loading="lazy"></div><figcaption>Chores earn allowance</figcaption></figure>
+        </div>
+        <div class="cnav"><button class="cbtn" data-prev aria-label="Previous screen">‹</button><button class="cbtn" data-next aria-label="Next screen">›</button><div class="dots" aria-hidden="true"></div><span class="note">Real screens · names and addresses changed</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <div><div class="label">How I build</div><h2>AI-assisted engineering</h2></div>
+      <p>AI is part of every project, both in how I build and in what the software does. I review, test and secure everything it writes.</p>
+    </div>
+    <div class="aigrid">
+      <div><span class="label">Development</span><h3>Claude Code CLI</h3><p>My main coding partner in the terminal. Writes and refactors code, runs tests, reviews changes for bugs and security issues, and helps run the servers.</p></div>
+      <div><span class="label">Development</span><h3>OpenAI Codex CLI</h3><p>A second engineer for parallel tasks and independent code review, so no change ships on one model's opinion.</p></div>
+      <div><span class="label">In the products</span><h3>Claude, GPT and Gemini</h3><p>Claude Sonnet reads freight documents and photos, Claude Haiku powers the in-app assistant, and GPT and Gemini are ready as backups. Local OCR runs first so most pages cost nothing.</p></div>
+      <div><span class="label">Operations</span><h3>AI on watch</h3><p>A daily AI security scan of servers and code, automated fixes with rollback, and alerts to my phone when anything looks wrong.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head">
+      <div><div class="label">Expertise</div><h2>What I bring</h2></div>
+      <p>Three disciplines, used together on every project.</p>
+    </div>
+    <div class="disc">
+      <div><span class="label">Software engineering</span><h3>Systems people enjoy using</h3><p>Web and mobile apps, automation, integrations and AI built into everyday workflows, with clean, visual interfaces.</p></div>
+      <div><span class="label">Data analytics</span><h3>Numbers you can act on</h3><p>Data models, reporting and dashboards that answer the real questions: what's working and what isn't.</p></div>
+      <div><span class="label">Information protection</span><h3>Secure from day one</h3><p>Access control, encryption, monitoring, backups and incident response, from enterprise scale down to a small business.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div><h2>Building something? Let's talk.</h2><p>Available for projects across New Jersey, Pennsylvania and New York, and remote.</p></div>
+      <div class="cta" style="margin-top:0"><a class="btn primary mailbtn" href="#contact" data-u="qamar031" data-d="gmail.com">E-Mail<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">© 2026 Umar Qamar · Serving NJ, PA and NY</footer>
+
+<script>
+document.querySelectorAll('.mailbtn').forEach(a => { a.href = 'mailto:' + a.dataset.u + '@' + a.dataset.d; });
+document.querySelectorAll('[data-carousel]').forEach(c => {
+  const track = c.querySelector('.track'), slides = [...track.children];
+  const prev = c.querySelector('[data-prev]'), next = c.querySelector('[data-next]'), dots = c.querySelector('.dots');
+  dots.innerHTML = slides.map(() => '<i></i>').join('');
+  const di = [...dots.children];
+  const idx = () => { let best = 0, d = Infinity; slides.forEach((s, i) => { const x = Math.abs(s.offsetLeft - track.offsetLeft - track.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
+  const update = () => { const i = idx(); di.forEach((e, j) => e.classList.toggle('on', j === i)); prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+  const go = d => { const i = Math.max(0, Math.min(slides.length - 1, idx() + d)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  window.addEventListener('resize', update); update();
+});
+</script>
